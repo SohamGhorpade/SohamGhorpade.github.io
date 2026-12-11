@@ -1175,6 +1175,20 @@ a:focus-visible {
   font-style: italic;
   font-variation-settings: "opsz" 48;
 }
+.role__mark--seal {
+  padding: 4px;
+  background: #ffffff;
+}
+.role__mark--brand {
+  padding: 0;
+  background: #ffffff;
+  overflow: hidden;
+}
+.role__mark--brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .role__company {
   font-family: var(--font-display);
   font-weight: 500;
@@ -1243,7 +1257,7 @@ a:focus-visible {
       </div>
 
       <div class="role">
-        <div class="role__mark"><img src="logo-dsny.png" alt="NYC Department of Sanitation"></div>
+        <div class="role__mark role__mark--seal"><img src="logo-dsny-seal.png" alt="NYC Department of Sanitation"></div>
         <div>
           <h3 class="role__company">NYC Department of Sanitation</h3>
           <p class="role__title">Data Engineer · summer residency</p>
@@ -1258,7 +1272,7 @@ a:focus-visible {
       </div>
 
       <div class="role">
-        <div class="role__mark role__mark--text" aria-hidden="true">P<em>g</em></div>
+        <div class="role__mark role__mark--brand"><img src="logo-proptree.png" alt="Proptrees Global Services"></div>
         <div>
           <h3 class="role__company">Proptrees Global Services</h3>
           <p class="role__title">Data Analyst · e-commerce reporting</p>
@@ -1288,32 +1302,29 @@ a:focus-visible {
 }
 .edu-row:last-child { border-bottom: none; padding-bottom: 0; }
 .edu-row__seal {
-  width: 56px;
-  height: 56px;
+  width: 64px;
+  height: 64px;
   border-radius: 50%;
-  border: 1.2px solid var(--ink);
+  border: 1px solid var(--rule);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 22px;
-  color: var(--ink);
-  letter-spacing: -0.01em;
-  background: var(--bg);
-  font-variation-settings: "opsz" 48;
-  position: relative;
+  background: #ffffff;
+  overflow: hidden;
+  padding: 3px;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
 }
-.edu-row__seal::before,
-.edu-row__seal::after {
-  content: "";
-  position: absolute;
-  inset: 3px;
-  border-radius: 50%;
-  border: 1px solid var(--rule);
+.edu-row__seal img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
 }
-.edu-row__seal::after { inset: 6px; border-color: color-mix(in srgb, var(--rule) 55%, transparent); }
-.edu-row__seal span { position: relative; z-index: 1; }
+.edu-row__seal--wide {
+  border-radius: 12px;
+  width: 72px;
+  padding: 6px 4px;
+}
 .edu-row__school {
   font-family: var(--font-display);
   font-weight: 500;
@@ -1338,9 +1349,10 @@ a:focus-visible {
   padding-top: 6px;
 }
 @media (max-width: 640px) {
-  .edu-row { grid-template-columns: 48px 1fr; gap: 16px; }
-  .edu-row__seal { width: 48px; height: 48px; font-size: 18px; }
-  .edu-row__dates { grid-column: 1 / -1; padding-left: 64px; padding-top: 2px; }
+  .edu-row { grid-template-columns: 56px 1fr; gap: 16px; }
+  .edu-row__seal { width: 52px; height: 52px; }
+  .edu-row__seal--wide { width: 60px; }
+  .edu-row__dates { grid-column: 1 / -1; padding-left: 72px; padding-top: 2px; }
 }
 </style>
 <section class="section">
@@ -1352,7 +1364,7 @@ a:focus-visible {
     </div>
     <div class="edu__list">
       <div class="edu-row">
-        <div class="edu-row__seal" aria-hidden="true"><span>UC</span></div>
+        <div class="edu-row__seal"><img src="logo-cumberlands.png" alt="University of the Cumberlands"></div>
         <div>
           <span class="edu-row__school">University of the Cumberlands</span>
           <span class="edu-row__degree">Executive Ph.D., Information Technology — specialization in AI (ML Models and Security)</span>
@@ -1360,7 +1372,7 @@ a:focus-visible {
         <div class="edu-row__dates">May 2026 — Dec 2029 (expected)</div>
       </div>
       <div class="edu-row">
-        <div class="edu-row__seal" aria-hidden="true"><span>Pa</span></div>
+        <div class="edu-row__seal edu-row__seal--wide"><img src="logo-pace.png" alt="Pace University"></div>
         <div>
           <span class="edu-row__school">Pace University, Seidenberg School of CS &amp; IS</span>
           <span class="edu-row__degree">M.S. in Computer Science — concentration in Data Science</span>
@@ -1368,7 +1380,7 @@ a:focus-visible {
         <div class="edu-row__dates">Sep 2021 — May 2022</div>
       </div>
       <div class="edu-row">
-        <div class="edu-row__seal" aria-hidden="true"><span>Sh</span></div>
+        <div class="edu-row__seal"><img src="logo-shivaji.png" alt="Shivaji University"></div>
         <div>
           <span class="edu-row__school">Shivaji University</span>
           <span class="edu-row__degree">B.E. in Computer Science &amp; Engineering — Kolhapur, India</span>
