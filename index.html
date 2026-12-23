@@ -606,7 +606,7 @@ html:not(.js) .art__pause { display: none; }
             <li class="path__step">
               <div class="path__copy">
                 <h3>Questions in plain English</h3>
-                <p>A LangChain RAG assistant grounded in 3,400 governed schema and policy docs turns a question into validated SQL.</p>
+                <p>A LangChain RAG assistant over 3,400 documents indexed in Azure AI Search answers from the documents or writes the SQL.</p>
               </div>
               <p class="path__fig"><b aria-hidden="true"><span data-to="8">8</span><i class="sfx" data-done>+</i></b><span><span class="visually-hidden">8+ </span>hours a week saved for analysts</span></p>
             </li>
@@ -657,11 +657,11 @@ html:not(.js) .art__pause { display: none; }
           </div>
           <div class="case__body">
             <p class="case__meta">ICF, 2025</p>
-            <h3>A natural-language-to-SQL assistant for non-technical analysts</h3>
-            <p>Analysts across our utility programs kept asking engineering for one-off SQL, a time sink on both ends. I shipped a production assistant built on LangChain and RAG over 3,400 governed schema and policy documents, with careful chunking, embedding, and retrieval evaluation.</p>
-            <p>The assistant takes a question in English, grounds it in the right schema context, and returns validated SQL against our warehouse. Marketing and program teams self-serve queries they used to wait days for.</p>
+            <h3>An AI assistant that answers program and campaign questions in plain English</h3>
+            <p>Analysts needed answers from two places: program documents (eligibility rules, business rules, past campaign learnings) and SQL tables of program and campaign results. Each question meant digging through documents or waiting on engineering for a query.</p>
+            <p>I built a RAG assistant in Python with LangChain. 3,400 program documents and schema descriptions are chunked, embedded and indexed in Azure AI Search. For each question it retrieves the relevant context, and Claude, through Microsoft Foundry, either answers from the documents with sources or writes SQL that is checked and run against the campaign tables.</p>
             <p class="case__out"><strong>Outcome.</strong> Saved analysts 8+ hours per week. First production LLM tool on the team to pass our data-quality gates.</p>
-            <ul class="tags"><li>LangChain / RAG</li><li>Databricks</li></ul>
+            <ul class="tags"><li>LangChain / RAG</li><li>Azure AI Search</li><li>Claude (Microsoft Foundry)</li></ul>
           </div>
         </article>
         <article class="case" id="case-scoring" data-reveal>
